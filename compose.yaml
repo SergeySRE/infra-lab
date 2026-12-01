@@ -1,0 +1,9 @@
+services:
+  web:
+    build:
+      context: ./web
+      target: standalone
+    image: infra-lab-web:compose
+    ports:
+      - "18081:80"
+    restart: unless-stopped
