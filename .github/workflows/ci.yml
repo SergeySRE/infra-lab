@@ -1,0 +1,30 @@
+name: Infra Lab CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-and-build:
+    runs-on: ubuntu-latest
+
+    env:
+      DB_PASSWORD: ci-test-password
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Bash syntax
+        run: bash -n scripts/*.sh
+
+      - name: Validate Docker Compose
+        run: docker compose config -q
+
+      - name: Build API image
+        run: docker build -t infra-lab-api:test ./api
+
+      - name: Build web image
+        run: docker build --target standalone -t infra-lab-web:test ./web
